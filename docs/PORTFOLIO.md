@@ -8,7 +8,7 @@ Windows desktop hardware monitor with live CPU/RAM/NVIDIA GPU telemetry, session
 
 **PulsePC — Desktop Hardware Monitor | Python, Tkinter, psutil, NVIDIA NVML**
 
-- Built a Windows desktop monitor for CPU, RAM and NVIDIA GPU utilization, temperature, VRAM and power.
+- Built a Windows desktop monitor for CPU/RAM and GPU telemetry, CPU temperature with optional sensor setup, a transparent overlay and session summaries.
 - Implemented streamed CSV session recording and JSON summaries with per-metric averages and maxima, using bounded-memory aggregation.
 - Added a console-free launcher, unavailable-sensor handling and automated recording tests; manually validated live monitoring and recording during gaming.
 
@@ -26,7 +26,7 @@ Windows desktop hardware monitor with live CPU/RAM/NVIDIA GPU telemetry, session
 4. Reliability: missing readings are shown as unavailable and excluded from averages; zero is a real reading; normal closure finalizes an active session.
 5. Tradeoff: CSV is flushed every sample for recoverability, at the cost of small regular disk writes. A sudden process kill may leave CSV without a summary.
 6. Evidence: automated statistics/file tests plus live desktop and user gameplay checks. Performance observations remain qualitative.
-7. Current limits: first GPU in the dashboard, no FPS/frame-time measurement, no CPU temperature and no OBS integration yet.
+7. Current limits: AMD/Intel GPU integration still needs physical hardware testing; no FPS/frame-time measurement or OBS integration. CPU temperature on the tested PC requires PawnIO and administrator launch.
 
 ## Roadmap
 

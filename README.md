@@ -1,14 +1,16 @@
 # PulsePC
 
+**Version 0.2.0 — source preview for Windows.** Requires Python; optional CPU/AMD/Intel sensors require separate setup. See [installation and release checklist](docs/RELEASE.md) and [changes](CHANGELOG.md).
+
 A Windows desktop hardware monitor for gaming and streaming sessions, built with Python, Tkinter, psutil and NVIDIA NVML.
 
 PulsePC displays live system readings in one window and records optional sessions to CSV with JSON summaries. It reads hardware telemetry without injecting an overlay into games or depending on MSI Afterburner/RTSS.
 
 ## Features
 
-- Live CPU usage, RAM usage and NVIDIA GPU utilization.
+- Live CPU/RAM utilization, NVIDIA NVML telemetry and an optional LibreHardwareMonitor backend for AMD/Intel GPUs and CPU sensors.
 - GPU temperature, VRAM consumption and board power when supported.
-- A dashboard that refreshes once per second, plus an optional Always on top setting.
+- A dashboard that refreshes once per second, GPU selection, and a transparent click-through text overlay with a global Ctrl+Shift+P toggle.
 - Start/stop session recording, sampled averages and maxima, and automatic saving on normal closure.
 - Console-free launching through `launch.pyw`.
 - A separate CLI with JSON output, configurable intervals and CSV recording.
@@ -49,7 +51,7 @@ python -m venv .venv
 2. Click **Stop & save** to finalize the session and open its summary.
 3. Use **Open sessions** to view CSV readings and the JSON summary in the local `sessions` folder.
 
-Averages use available samples for each metric; missing values are excluded, while zero values are included. Memory is displayed in GiB (the CLI's historical `gb` and `mb` keys use binary units too). The dashboard and its recorder display the first NVIDIA GPU; CLI output includes all detected NVIDIA GPUs. **Last summary** retains the most recent result from the current app run.
+Averages use available samples for each metric; missing values are excluded, while zero values are included. Memory is displayed in GiB (the CLI's historical `gb` and `mb` keys use binary units too). The dashboard and its recorder use the selected GPU; selection is locked during recording. CLI output includes all detected GPUs. **Last summary** retains the most recent result from the current app run.
 
 Each CSV row is flushed to disk. Normal closure saves the active session; an abrupt process termination may leave a partial CSV without a JSON summary. Recordings stay on the local machine and are excluded from Git.
 
@@ -68,7 +70,9 @@ The CLI refuses to overwrite an existing CSV. Press Ctrl+C to stop.
 
 | File or folder | Purpose |
 | --- | --- |
-| `pulsepc.py` | Sensor collection and terminal entry point |
+| `pulsepc.py` | Terminal entry point |
+| `telemetry.py` | psutil/NVML providers and background hardware bridge |
+| `bridge/` | C# bridge source and local build instructions |
 | `dashboard.py` | Tkinter dashboard and recording controls |
 | `recording.py` | Streaming CSV output and bounded-memory statistics |
 | `launch.pyw` | Console-free launcher with startup error dialog |
@@ -89,8 +93,14 @@ During initial user gameplay checks, the CLI, dashboard and recording feature wo
 
 ## Current limits
 
-PulsePC does not measure FPS, frame times or CPU temperature. It has no OBS integration, AMD/Intel GPU backend, session-history browser or packaged standalone executable yet. Anti-cheat compatibility is not certified. See [the roadmap and portfolio notes](docs/PORTFOLIO.md).
+PulsePC does not measure FPS or frame times. It has no OBS integration, session-history browser or packaged standalone executable yet. The optional AMD/Intel GPU backend needs testing on physical hardware; CPU temperature requires supported low-level sensors. On the validated PC, PawnIO 2.1 and running PulsePC as administrator were required; normal-user runs showed N/A. Anti-cheat compatibility is not certified. See [the roadmap and portfolio notes](docs/PORTFOLIO.md).
 
 ## Contributing
 
 Keep generated sessions, `.venv`, credentials and machine-specific shortcuts out of commits. Run the unit tests after changes to recording/statistics, and the dashboard smoke check after UI changes. Use synthetic test readings instead of committing personal session recordings.
+
+## Expanded hardware support and transparent overlay
+
+See [hardware integration and overlay controls](docs/HARDWARE.md) for optional library installation, build instructions, limitations and test status. The helper is installed on the development PC; source downloads require the separate official library and a bridge build. The overlay works without the optional sensor helper and targets borderless/windowed gameplay. CPU temperature has its own card; unavailable sensor values remain N/A.
+
+The overlay uses **Ctrl+Shift+P** to return to full view. Start recording before enabling the overlay. The screen-corner selector controls its position.

@@ -7,6 +7,8 @@ from pathlib import Path
 
 METRICS = {
     "cpu_percent": ("CPU usage", "%"),
+    "cpu_temperature_c": ("CPU temperature", "C"),
+    "cpu_power_w": ("CPU power", "W"),
     "ram_percent": ("RAM usage", "%"),
     "ram_used_gb": ("RAM used", "GiB"),
     "gpu_percent": ("GPU usage", "%"),
@@ -43,6 +45,7 @@ class Recording:
         row = {
             "timestamp": data["timestamp"], "gpu_name": gpu.get("name"),
             "cpu_percent": data["cpu_percent"], "ram_percent": data["ram_percent"],
+            "cpu_temperature_c": data.get("cpu_temperature_c"), "cpu_power_w": data.get("cpu_power_w"),
             "ram_used_gb": data["ram_used_gb"], "gpu_percent": gpu.get("usage_percent"),
             "gpu_temperature_c": gpu.get("temperature_c"),
             "vram_used_gib": vram / 1024 if vram is not None else None,
@@ -64,7 +67,7 @@ class Recording:
         if self.result is not None:
             return self.result
         self.file.close()
-        self.result = {
+        result = {
             "started_at": self.started_at,
             "ended_at": datetime.now(timezone.utc).isoformat(),
             "duration_seconds": round(time.monotonic() - self.started, 1),
@@ -73,5 +76,6 @@ class Recording:
             "csv_file": self.csv_path.name,
         }
         with self.summary_path.open("x", encoding="utf-8") as output:
-            json.dump(self.result, output, indent=2)
+            json.dump(result, output, indent=2)
+        self.result = result
         return self.result

@@ -20,3 +20,4 @@ session*.json
 build/
 dist/
 *.egg-info/
+bridge/vendor/

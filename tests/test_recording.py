@@ -2,6 +2,7 @@ import csv
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from recording import Recording
 
@@ -58,6 +59,14 @@ class RecordingTests(unittest.TestCase):
         saved = self.recorder.summary_path.read_bytes()
         self.assertEqual(self.recorder.finish(), result)
         self.assertEqual(self.recorder.summary_path.read_bytes(), saved)
+
+    def test_failed_summary_save_is_not_reported_as_success(self):
+        self.recorder.add(reading(10))
+        with patch('pathlib.Path.open', side_effect=OSError('write blocked')):
+            with self.assertRaises(OSError):
+                self.recorder.finish()
+        self.assertIsNone(self.recorder.result)
+        self.assertEqual(self.recorder.finish()['samples'], 1)
 
 
 if __name__ == "__main__":

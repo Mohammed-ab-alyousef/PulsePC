@@ -1,10 +1,14 @@
 # PulsePC
 
-**Version 0.2.0 — source preview for Windows.** Requires Python; optional CPU/AMD/Intel sensors require separate setup. See [installation and release checklist](docs/RELEASE.md) and [changes](CHANGELOG.md).
+**Version 1.1.0 — source preview for Windows.** Requires Python; optional CPU/AMD/Intel sensors require separate setup. See [installation and release checklist](docs/RELEASE.md) and [changes](CHANGELOG.md).
 
 A Windows desktop hardware monitor for gaming and streaming sessions, built with Python, Tkinter, psutil and NVIDIA NVML.
 
 PulsePC displays live system readings in one window and records optional sessions to CSV with JSON summaries. It reads hardware telemetry without injecting an overlay into games or depending on MSI Afterburner/RTSS.
+
+## Overlay Studio
+
+Choose horizontal or vertical layout, individual metric colors and visibility, font size, opacity, screen and position. Settings persist locally. Use Ctrl+Shift+P to reopen the dashboard. After setup, run Install-PulsePC.vbs to create the desktop shortcut. Optional sensor binaries are installed separately.
 
 ## Features
 

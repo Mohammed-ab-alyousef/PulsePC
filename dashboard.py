@@ -215,7 +215,7 @@ class Dashboard:
                     messagebox.showerror("Recording stopped", f"Could not write readings: {error}", parent=self.root)
         except Exception as error:
             self.status.configure(text=f"Reading failed ({type(error).__name__}) · retrying in 1 second")
-        self.timer = self.root.after(1000, self.refresh)
+        self.timer = self.root.after(getattr(self, "cfg", {}).get("interval", 1000), self.refresh)
 
     def toggle_recording(self):
         if self.recording is not None:

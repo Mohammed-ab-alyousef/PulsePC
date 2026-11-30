@@ -5,5 +5,5 @@ if not exist .venv\Scripts\python.exe (
     pause
     exit /b 1
 )
-.venv\Scripts\python.exe dashboard.py
+.venv\Scripts\python.exe overlay_studio.py
 if errorlevel 1 pause

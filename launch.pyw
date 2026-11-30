@@ -15,7 +15,7 @@ try:
         subprocess.Popen([str(pythonw), str(Path(__file__).resolve()), *sys.argv[1:]], cwd=base)
     else:
         os.chdir(base)
-        from dashboard import main
+        from overlay_studio import main
         main()
 except Exception as error:
     root = tk.Tk()

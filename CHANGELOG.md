@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — Overlay Studio
+
+- Customizable metrics, colors, layout, position, font, opacity and sampling interval.
+- Saved preferences, thermal colors, optional Windows startup and desktop shortcut.
+
+
 ## 0.2.0 — Source preview — 2026-11-28
 
 ### Added
